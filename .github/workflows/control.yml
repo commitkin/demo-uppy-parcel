@@ -1,0 +1,29 @@
+name: Separate Lezer revert control
+on: workflow_dispatch
+permissions: {}
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      IMAGE: node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255
+      REVERT: 3100bf39d55cbbbc08c7aec68c54399c30f37036
+    steps:
+      - name: Build reverted Lezer and run the same offline Uppy test independently
+        run: |
+          set -euo pipefail
+          echo "Consumer $GITHUB_SHA, producer $REVERT"
+          curl -fsSL "https://codeload.github.com/commitkin/demo-lezer-lr/tar.gz/$REVERT" -o producer.tar
+          curl -fsSL "https://codeload.github.com/commitkin/demo-uppy-parcel/tar.gz/$GITHUB_SHA" -o consumer.tar
+          curl -fsSL https://raw.githubusercontent.com/commitkin/commitkin/91bf17d9bb28013da47d29bcd638981897d078bb/runner/assets/suite.mjs -o suite.mjs
+          echo 'a3680e762c454ffd88c5928ab2b6f3298e54feb0bee82a814b6c7314b513bebb  suite.mjs' | sha256sum -c
+          mkdir output
+          sandbox=(--rm --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=512 -v "$PWD/suite.mjs:/suite.mjs:ro")
+          docker run "${sandbox[@]}" --network=none -v "$PWD/producer.tar:/inputs/source.tar:ro" -v "$PWD/output:/output" "$IMAGE" node /suite.mjs build package.json @lezer/lr
+          sha256sum output/change.tgz
+          sandbox+=(-v "$PWD/consumer.tar:/inputs/source.tar:ro" -v uppy-cache:/root/.npm)
+          docker run "${sandbox[@]}" "$IMAGE" node /suite.mjs prepare package-lock.json
+          docker run "${sandbox[@]}" --network=none -v "$PWD/output/change.tgz:/inputs/change.tgz:ro" \
+            -e COMMITKIN_FRAMEWORK=node -e 'COMMITKIN_COMMAND=["node","--test","--test-isolation=none","demo/parcel.test.mjs"]' \
+            -e 'COMMITKIN_SETUP=node -v && npm -v && npx parcel --version && sha256sum node_modules/@lezer/lr/dist/index.cjs' \
+            "$IMAGE" node /suite.mjs test package-lock.json @lezer/lr
