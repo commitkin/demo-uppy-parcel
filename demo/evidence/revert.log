@@ -1,0 +1,28 @@
+Independent passing control
+https://github.com/commitkin/demo-uppy-parcel/actions/runs/49331594643/job/151801991387
+Lezer demo 3100bf39d55cbbbc08c7aec68c54399c30f37036 reverses the source patch on ba7c0d1e7576436cf7c1715f0a9bd65ea19ef280.
+Rebuilt dist and confirmed this commit has the same tree as the parent demo base.
+Consumer commitkin/demo-uppy-parcel 3ad39a5af58790ccde9fb549697bf8b69b7d08c8
+Uppy 449bf71c7c48e5d47aa377824de8549667fcc209, artifact 16738954214, reconstructed npm lock
+Test: node --test --test-isolation=none demo/parcel.test.mjs
+Node image node:26.13.1-bookworm@sha256:893ea48106e988a5f91e69629d6472600daa9d0494adf7db87eb0b886ce82255
+Below are test excerpts with timestamps removed. Each begins with Node, npm and Parcel versions.
+
+--- Revert ---
+v26.13.1
+11.20.0
+2.16.4
+b87a12473681cc18c529fdba6b8d00af0cb31b141ada68cc41248d25e1bd2f59  node_modules/@lezer/lr/dist/index.cjs
+COMMITKIN_PACKAGE {"artifact":"1c262b2778fe7d3bfdfed417d46b1d9eafb9847892e8d31a3a19d65a9d9080f7","installed":"1c262b2778fe7d3bfdfed417d46b1d9eafb9847892e8d31a3a19d65a9d9080f7","dependencies":"1c71ae2911d842e818a29ba2b2eb058542cd55e308c4ab2d748cb013b1b41b21"}
+COMMITKIN_TEST_START
+linux x64 v26.13.1 @lezer/lr 1.4.13
+npx parcel build lib/index.js
+Building...
+Bundling...
+Packaging & Optimizing...
+✨ Built in 390ms
+
+output.mjs    8.4 kB    33ms
+LOADED /work/node_modules/@lezer/lr/dist/index.cjs b87a12473681cc18c529fdba6b8d00af0cb31b141ada68cc41248d25e1bd2f59
+
+COMMITKIN_RESULTS {"passed":1,"failures":[]}

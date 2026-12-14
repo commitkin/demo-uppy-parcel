@@ -1,0 +1,49 @@
+Separate published release checks, Linux arm64, Node 26.13.1, npm 11.20.0.
+Same consumer 3ad39a5af58790ccde9fb549697bf8b69b7d08c8, replacing just the Lezer lock entry for 1.4.13.
+Registry gitHead 1.4.13 df257eb65972a2eefef4c938108c6a0a5363eef5, 1.4.14 94fbb21462d0b283f9b81cd6d908e3d7dc1087a1.
+uppy@6.0.8 /test13
+`-- parcel@2.16.4
+  `-- @parcel/core@2.16.4
+    `-- @mischnic/json-sourcemap@0.1.1
+      `-- @lezer/lr@1.4.13
+linux arm64 v26.13.1 @lezer/lr 1.4.13
+npx parcel build lib/index.js
+✨ Built in 312ms
+output.mjs    8.4 kB    33ms
+LOADED /test13/node_modules/@lezer/lr/dist/index.cjs 00a4d97e637fb3e5fc7fa38e3ecbf3294f6897054ab9932ed0c786ba74dc664f
+exit 0
+uppy@6.0.8 /test14
+`-- parcel@2.16.4
+  `-- @parcel/core@2.16.4
+    `-- @mischnic/json-sourcemap@0.1.1
+      `-- @lezer/lr@1.4.14
+linux arm64 v26.13.1 @lezer/lr 1.4.14
+npx parcel build lib/index.js
+LOADED /test14/node_modules/@lezer/lr/dist/index.cjs ae624f4cc7c1deb62b5fbe7848eac742a899b25f6dcc6e69f614811917794369
+Error: Undefined dialect json specified
+exit 1
+
+Separate original fixture and merged Uppy #7065 pin, Linux arm64, same toolchain.
+Extracted the verified artifact at the original absolute paths. Reconstructed both installs with Parcel 2.16.4 and npm --before=2026-12-14T10:28:52Z.
+First without the override, then replacing overrides as in 89d749811cbb1d49222e947c5fe984b5f552ffff. Only Lezer differed in resolved versions and integrity.
+| | | +-- @lezer/lr@1.4.14
+🚨 Build failed.
+
+Error: Undefined dialect json specified
+
+  Error: Undefined dialect json specified
+      at LRParser.parseDialect 
+  (/work/original/node_modules/@lezer/lr/dist/index.cjs:1888:27)
+      at LRParser.configure 
+  (/work/original/node_modules/@lezer/lr/dist/index.cjs:1838:33)
+      at $83c796b2b9543406$export$98e6a39c04603d36 
+  (/work/original/node_modules/@mischnic/json-sourcemap/dist/index.js:85:63)
+      at TargetResolver.resolvePackageTargets 
+  (/work/original/node_modules/@parcel/core/lib/requests/TargetRequest.js:331:43)
+| | | +-- @lezer/lr@1.4.13 overridden
+Building...
+Bundling...
+Packaging & Optimizing...
+✨ Built in 665ms
+
+output.mjs    8.4 kB    37ms
