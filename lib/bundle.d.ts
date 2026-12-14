@@ -1,0 +1,40 @@
+export { BasePlugin, debugLogger, default as Uppy, UIPlugin } from '@uppy/core';
+/**
+ * @deprecated Use `Uppy` instead of `Core`
+ */
+export declare function Core(): void;
+export * as server from '@uppy/core/companion-client';
+import * as ProviderView from '@uppy/core/provider-views';
+export declare const views: {
+    ProviderView: typeof ProviderView;
+};
+export { default as Audio } from '@uppy/audio';
+export { default as AwsS3 } from '@uppy/aws-s3';
+export { default as Box } from '@uppy/box';
+export { default as Compressor } from '@uppy/compressor';
+export { default as DefaultStore } from '@uppy/core/store-default';
+export { default as Dashboard } from '@uppy/dashboard';
+export { default as DragDrop } from '@uppy/drag-drop';
+export { default as DropTarget } from '@uppy/drop-target';
+export { default as Dropbox } from '@uppy/dropbox';
+export { default as Facebook } from '@uppy/facebook';
+export { default as Form } from '@uppy/form';
+export { default as GoldenRetriever } from '@uppy/golden-retriever';
+export { default as GoogleDrive } from '@uppy/google-drive';
+export { default as GoogleDrivePicker } from '@uppy/google-drive-picker';
+export { default as GooglePhotosPicker } from '@uppy/google-photos-picker';
+export { default as ImageEditor } from '@uppy/image-editor';
+export { default as OneDrive } from '@uppy/onedrive';
+export { default as RemoteSources } from '@uppy/remote-sources';
+export { default as ScreenCapture } from '@uppy/screen-capture';
+export { default as StatusBar } from '@uppy/status-bar';
+export { default as ThumbnailGenerator } from '@uppy/thumbnail-generator';
+export { default as Transloadit } from '@uppy/transloadit';
+export { default as Tus } from '@uppy/tus';
+export { default as Unsplash } from '@uppy/unsplash';
+export { default as Url } from '@uppy/url';
+export { default as Webcam } from '@uppy/webcam';
+export { default as XHRUpload } from '@uppy/xhr-upload';
+export { default as Zoom } from '@uppy/zoom';
+export declare const locales: {};
+//# sourceMappingURL=bundle.d.ts.map
