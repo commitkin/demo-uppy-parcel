@@ -19,7 +19,8 @@ jobs:
           echo 'a3680e762c454ffd88c5928ab2b6f3298e54feb0bee82a814b6c7314b513bebb  suite.mjs' | sha256sum -c
           mkdir output
           sandbox=(--rm --cap-drop=ALL --security-opt=no-new-privileges --pids-limit=512 -v "$PWD/suite.mjs:/suite.mjs:ro")
-          docker run "${sandbox[@]}" --network=none -v "$PWD/producer.tar:/inputs/source.tar:ro" -v "$PWD/output:/output" "$IMAGE" node /suite.mjs build package.json @lezer/lr
+          docker run --name lezer-control --cap-drop=ALL --security-opt=no-new-privileges --network=none -v "$PWD/suite.mjs:/suite.mjs:ro" -v "$PWD/producer.tar:/inputs/source.tar:ro" --volume /output "$IMAGE" node /suite.mjs build package.json @lezer/lr
+          docker cp lezer-control:/output/change.tgz output/change.tgz
           sha256sum output/change.tgz
           sandbox+=(-v "$PWD/consumer.tar:/inputs/source.tar:ro" -v uppy-cache:/root/.npm)
           docker run "${sandbox[@]}" "$IMAGE" node /suite.mjs prepare package-lock.json
